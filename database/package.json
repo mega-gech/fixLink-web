@@ -1,0 +1,21 @@
+{
+  "name": "@fixlink/database",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FixLink MySQL schema and Prisma deployment tools",
+  "scripts": {
+    "validate": "prisma validate",
+    "generate": "prisma generate",
+    "migrate:dev": "prisma migrate dev",
+    "migrate:deploy": "prisma migrate deploy"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.10.1"
+  },
+  "devDependencies": {
+    "prisma": "^7.10.1"
+  },
+  "overrides": {
+    "effect": "3.22.6"
+  }
+}
