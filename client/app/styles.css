@@ -1,0 +1,807 @@
+
+/* ========================================
+   1. Google Fonts
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+
+
+/* ========================================
+   2. CSS Variables
+======================================== */
+
+:root {
+  --ink: #19352f;
+  --muted: #6c7d74;
+  --green: #27745d;
+  --lime: #d9f172;
+  --cream: #f7f6ef;
+  --line: #e5e7dc;
+}
+
+
+/* ========================================
+   3. Global Styles
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+
+/* ========================================
+   4. Navigation
+======================================== */
+
+.nav {
+  height: 82px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 27px;
+  letter-spacing: -1.6px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand span {
+  font-weight: 400;
+}
+
+.brand i {
+  font-style: normal;
+  color: #80a840;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  font-size: 13px;
+}
+
+.navLinks > a,
+.sectionTop > button {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.navLinks button,
+.sectionTop button {
+  border: 0;
+  cursor: pointer;
+}
+
+.login {
+  padding-left: 12px;
+  background: transparent;
+  color: var(--ink);
+}
+
+.navCta,
+.primary {
+  background: var(--ink);
+  color: white !important;
+  border: 0;
+  border-radius: 5px;
+  padding: 13px 17px;
+  cursor: pointer;
+}
+
+.navCta span {
+  color: var(--lime);
+  margin-left: 9px;
+}
+
+
+/* ========================================
+   5. Hero Section
+======================================== */
+
+.hero {
+  min-height: 540px;
+  padding: 72px 8% 55px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+  align-items: center;
+}
+
+.heroCopy {
+  max-width: 510px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  font-weight: 700;
+  color: #718478;
+}
+
+.liveDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #81a848;
+  margin-right: 8px;
+}
+
+h1 {
+  font-size: 61px;
+  line-height: 1.08;
+  letter-spacing: -2.7px;
+  margin: 22px 0 17px;
+  font-weight: 600;
+}
+
+h1 em {
+  font-family: 'Playfair Display', serif;
+  color: var(--green);
+  font-weight: 600;
+}
+
+.heroCopy > p {
+  max-width: 430px;
+  line-height: 1.7;
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.primary {
+  display: inline-flex;
+  text-decoration: none;
+  font-size: 13px;
+  align-items: center;
+  gap: 28px;
+  padding: 15px 19px;
+}
+
+.primary span {
+  color: var(--lime);
+  font-size: 17px;
+}
+
+.trust {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 40px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.trust strong {
+  color: var(--ink);
+}
+
+.avatars {
+  display: flex;
+}
+
+.avatars b {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--cream);
+  margin-right: -7px;
+  background: #d9bc91;
+  color: #42594b;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+}
+
+.avatars b:nth-child(2) {
+  background: #a6c2ac;
+}
+
+.avatars b:nth-child(3) {
+  background: #d49c79;
+}
+
+.avatars b:nth-child(4) {
+  background: var(--lime);
+}
+
+
+/* ========================================
+   6. Hero Illustration
+======================================== */
+
+.heroArt {
+  height: 385px;
+  position: relative;
+  background: #e9eddb;
+  border-radius: 48% 48% 7px 7px;
+  overflow: hidden;
+}
+
+.sun {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: #d9e3ae;
+  top: 47px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.house {
+  position: absolute;
+  left: 50%;
+  bottom: 42px;
+  transform: translateX(-50%);
+  width: 250px;
+}
+
+.roof {
+  height: 142px;
+  background: #557866;
+  clip-path: polygon(
+    50% 0,
+    100% 56%,
+    91% 65%,
+    50% 21%,
+    9% 65%,
+    0 56%
+  );
+}
+
+.houseBody {
+  height: 157px;
+  background: #faf8ef;
+  margin: -57px 18px 0;
+  position: relative;
+  border: 1px solid #d8dccc;
+}
+
+.window {
+  position: absolute;
+  width: 51px;
+  height: 56px;
+  background: #c4d3bd;
+  left: 28px;
+  top: 36px;
+  border: 7px solid #fffdf4;
+  box-shadow: inset 2px 0 #fff;
+}
+
+.door {
+  position: absolute;
+  width: 54px;
+  height: 97px;
+  right: 31px;
+  bottom: 0;
+  background: #c99269;
+  border: 6px solid #fffdf4;
+  border-bottom: 0;
+}
+
+.door:after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f7e8ad;
+  right: 7px;
+  top: 49px;
+}
+
+.plant {
+  position: absolute;
+  color: #7f986c;
+  font-size: 44px;
+}
+
+.plantOne {
+  left: 12%;
+  bottom: 54px;
+}
+
+.plantTwo {
+  right: 10%;
+  bottom: 58px;
+  font-size: 34px;
+}
+
+.floatCard {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fffef7;
+  border: 1px solid #e5e8dc;
+  box-shadow: 0 9px 28px #2b493418;
+  border-radius: 6px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.check {
+  width: 28px;
+  height: 28px;
+  background: #e4efc5;
+  color: var(--green);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.floatCard strong,
+.floatCard small {
+  display: block;
+}
+
+.floatCard strong {
+  font-size: 11px;
+}
+
+.floatCard small {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.location {
+  position: absolute;
+  top: 24px;
+  right: 25px;
+  font-size: 8px;
+  letter-spacing: 1.2px;
+  color: #718478;
+}
+
+
+/* ========================================
+   7. Services Section
+======================================== */
+
+.services {
+  padding: 43px 8% 63px;
+  background: #fffef9;
+}
+
+.sectionTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 23px;
+}
+
+.sectionTop h2 {
+  font-size: 27px;
+  letter-spacing: -0.8px;
+  margin: 8px 0 0;
+}
+
+.sectionTop > button {
+  font-size: 12px;
+  padding: 0 0 4px;
+  background: transparent;
+}
+
+.sectionTop > button span {
+  margin-left: 8px;
+  color: var(--green);
+}
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+
+.service {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 17px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.service:hover {
+  border-color: #aaba92;
+  transform: translateY(-2px);
+}
+
+.serviceIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  background: #eff1e3;
+  display: grid;
+  place-items: center;
+  color: #638063;
+  font-size: 23px;
+}
+
+.service strong,
+.service small {
+  display: block;
+}
+
+.service strong {
+  font-size: 12px;
+}
+
+.service small {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.arrow {
+  position: absolute;
+  right: 13px;
+  top: 11px;
+  font-size: 11px;
+  color: #87987d;
+}
+
+
+/* ========================================
+   8. How It Works Section
+======================================== */
+
+.how {
+  padding: 65px 8%;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 7%;
+  align-items: start;
+}
+
+.how h2 {
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: -1px;
+  margin: 12px 0;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.steps article {
+  border-top: 1px solid #cfd7c8;
+  padding-top: 15px;
+}
+
+.steps article > span {
+  font-size: 10px;
+  color: #82957a;
+  letter-spacing: 1px;
+}
+
+.steps strong {
+  display: block;
+  margin-top: 25px;
+  font-size: 13px;
+}
+
+.steps p {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+
+/* ========================================
+   9. Footer
+======================================== */
+
+footer {
+  padding: 24px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+  border-top: 1px solid var(--line);
+}
+
+footer .brand {
+  font-size: 20px;
+}
+
+footer b {
+  color: #80a840;
+  margin-left: 5px;
+}
+
+
+/* ========================================
+   10. Request Modal
+======================================== */
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: #14251fc2;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.requestModal {
+  width: min(100%, 520px);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  position: relative;
+  background: #fffef9;
+  border-radius: 9px;
+  padding: 34px 38px;
+  box-shadow: 0 20px 80px #07130f55;
+}
+
+.modalClose {
+  position: absolute;
+  right: 17px;
+  top: 12px;
+  border: 0;
+  background: none;
+  font-size: 28px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.requestModal h2 {
+  font-size: 27px;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  margin: 10px 0;
+}
+
+.formIntro {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+.requestModal form {
+  display: grid;
+  gap: 15px;
+}
+
+.requestModal label {
+  display: grid;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.requestModal input,
+.requestModal select,
+.requestModal textarea {
+  width: 100%;
+  border: 1px solid #dce1d5;
+  border-radius: 4px;
+  padding: 11px 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  outline: none;
+}
+
+.requestModal input:focus,
+.requestModal select:focus,
+.requestModal textarea:focus {
+  border-color: #6f987a;
+  box-shadow: 0 0 0 3px #6f987a20;
+}
+
+.requestModal textarea {
+  resize: vertical;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.submitRequest {
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 3px;
+}
+
+.demoNote {
+  font-size: 10px;
+  text-align: center;
+  color: var(--muted);
+}
+
+
+/* ========================================
+   11. Success State
+======================================== */
+
+.successState {
+  text-align: center;
+  padding: 20px 3px 4px;
+}
+
+.successState .eyebrow {
+  margin-top: 15px;
+}
+
+.successState p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 14px auto 22px;
+  max-width: 360px;
+}
+
+.successIcon {
+  margin: auto;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e4efc5;
+  color: var(--green);
+  font-size: 23px;
+}
+
+.successState .primary {
+  margin: auto;
+}
+
+
+/* ========================================
+   12. Responsive Design - Tablets
+======================================== */
+
+@media (max-width: 750px) {
+  .nav {
+    height: 68px;
+    padding: 0 5%;
+  }
+
+  .navLinks {
+    gap: 15px;
+  }
+
+  .navLinks > a:not(.navCta) {
+    display: none;
+  }
+
+  .hero {
+    padding: 48px 6%;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .heroCopy {
+    max-width: none;
+  }
+
+  h1 {
+    font-size: 48px;
+  }
+
+  .heroArt {
+    height: 340px;
+  }
+
+  .services {
+    padding: 39px 6%;
+  }
+
+  .serviceGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .how {
+    padding: 48px 6%;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .steps {
+    gap: 12px;
+  }
+
+  footer {
+    padding: 22px 6%;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  footer > span:nth-child(2) {
+    display: none;
+  }
+}
+
+
+/* ========================================
+   13. Responsive Design - Mobile
+======================================== */
+
+@media (max-width: 450px) {
+  .navCta {
+    padding: 11px 12px;
+  }
+
+  .serviceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionTop h2 {
+    font-size: 23px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .steps article {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 8px 4px;
+  }
+
+  .steps strong {
+    margin-top: 0;
+  }
+
+  .steps p {
+    grid-column: 2;
+    margin: 0;
+  }
+
+  .requestModal {
+    padding: 31px 22px;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}
