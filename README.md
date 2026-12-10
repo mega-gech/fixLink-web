@@ -1,4 +1,56 @@
-FIXLINK
+# FixLink
+
+Local service booking and coordination platform for repair and maintenance work in Addis Ababa.
+
+## Client setup
+
+Requires Node.js 20.9 or newer and npm.
+
+```sh
+cd client
+npm install
+npm run dev
+```
+
+Open <http://localhost:3000>. To create and run a production build, use `npm run build` and then `npm start`.
+
+The current client is a frontend prototype. The request form shows a demo confirmation and does not send or save requests. Business features and the mobile app will be built in later phases.
+
+## Backend setup
+
+Requires Node.js 20.9 or newer and npm. The Express API is an independent project in `server/` and currently provides a health check at <http://localhost:4000/api/health>.
+
+```sh
+cd server
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Set `WEB_ORIGIN` in `.env` to the client origin allowed by CORS (defaults to `http://localhost:3000`). `PORT` selects the API port (defaults to `4000`). The API is deployed separately and currently provides a health check at `/api/health`.
+
+Use `npm run build` to compile TypeScript into `server/dist/`, then `npm start` to run the compiled server. `npm run typecheck` checks the TypeScript source without emitting files.
+
+## Database setup
+
+The MySQL schema and Prisma deployment tools are isolated in `database/`. This package can be installed and deployed independently from the client and API.
+
+```sh
+cd database
+npm install
+cp .env.example .env
+npm run validate
+npm run generate
+```
+
+Set `DATABASE_URL` in `database/.env` to the MySQL connection string. When schema models and migrations are added, apply committed migrations in the database deployment environment with `npm run migrate:deploy`. Database models and migrations are not included in this initial scaffold.
+
+## Independent deployments
+
+`client/`, `server/`, and `database/` each have their own `package.json`, lockfile, and environment configuration. Install dependencies and configure deployment from the directory being deployed. For example, deploy the API with `cd server && npm ci && npm run build`, and deploy the client with `cd client && npm ci && npm run build`.
+
+## Project brief
+
 Short Project Documentation
 Design and Development of a Local Service Booking and Coordination Platform
 for Repair and Maintenance Services in Addis Ababa, Ethiopia
