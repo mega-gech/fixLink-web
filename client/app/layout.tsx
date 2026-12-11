@@ -1,17 +1,17 @@
-
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import "./styles.css";
 
-// Page metadata
 export const metadata: Metadata = {
-  title: "FixLink | Local repairs, made simple",
+  title: {
+    default: "FixLink | Trusted Repair & Maintenance Services in Addis Ababa",
+    template: "%s",
+  },
   description:
-    "Find trusted repair and maintenance providers in Addis Ababa.",
+    "Connect with vetted plumbers, electricians, appliance technicians, and phone repair specialists across Addis Ababa. Compare transparent ETB offers and track bookings with confidence.",
 };
 
-// Root layout component
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
+      <body className="min-h-screen bg-[#F8FAFC] text-[#1E293B] antialiased">
         {children}
       </body>
     </html>
