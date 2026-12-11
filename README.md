@@ -14,11 +14,11 @@ npm run dev
 
 Open <http://localhost:3000>. To create and run a production build, use `npm run build` and then `npm start`.
 
-The current client is a frontend prototype. The request form shows a demo confirmation and does not send or save requests. Business features and the mobile app will be built in later phases.
+The client provides public service discovery and customer, provider, and administrator workspaces. Set `NEXT_PUBLIC_FIXLINK_API_URL` when the API is not at `http://localhost:4000/api`.
 
 ## Backend setup
 
-Requires Node.js 20.9 or newer and npm. The Express API is an independent project in `server/` and currently provides a health check at <http://localhost:4000/api/health>.
+Requires Node.js 20.9 or newer and npm. The Express API is an independent project in `server/` and exposes REST endpoints under `/api`.
 
 ```sh
 cd server
@@ -27,7 +27,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Set `WEB_ORIGIN` in `.env` to the client origin allowed by CORS (defaults to `http://localhost:3000`). `PORT` selects the API port (defaults to `4000`). The API is deployed separately and currently provides a health check at `/api/health`.
+Set `WEB_ORIGIN` in `.env` to the client origin allowed by CORS (defaults to `http://localhost:3000`) and `PORT` to the API port (defaults to `4000`). Set `DATABASE_URL` to the FixLink MySQL database and `JWT_SECRET` to a randomly generated secret of at least 32 characters. Do not commit these values. Apply the database migrations below before using the API. Cloudinary is optional; set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` together to use authenticated Cloudinary image storage. If they are absent, the API stores uploads locally.
 
 Use `npm run build` to compile TypeScript into `server/dist/`, then `npm start` to run the compiled server. `npm run typecheck` checks the TypeScript source without emitting files.
 
@@ -43,11 +43,29 @@ npm run validate
 npm run generate
 ```
 
-Set `DATABASE_URL` in `database/.env` to the MySQL connection string. When schema models and migrations are added, apply committed migrations in the database deployment environment with `npm run migrate:deploy`. Database models and migrations are not included in this initial scaffold.
+Set `DATABASE_URL` in `database/.env` to the same MySQL connection string used by the server, then apply committed migrations with `npm run migrate:deploy`. Provision the first administrator from the server environment using `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and optional `ADMIN_FULL_NAME`, then run `cd server && npm run admin:create`. The command refuses to create another bootstrap administrator once one exists. Never expose these credentials in client variables.
+
+## Authentication flow
+
+The client submits credentials to `POST /api/auth/login`; registration uses `POST /api/auth/register/customer` or `POST /api/auth/register/provider`. Passwords are hashed with bcrypt before storage. Successful login or registration returns the user role and sets a 15-minute signed JWT in the `fixlink_session` HTTP-only, SameSite=Lax cookie. The cookie is Secure in production. The JWT is not returned in JSON or stored in browser local storage. Client requests include credentials, and the API CORS configuration allows credentials only from `WEB_ORIGIN`.
+
+Login redirects customers to `/customer/dashboard`, providers to `/provider/dashboard`, and administrators to `/admin/dashboard`. A customer login also honors a safe, same-site `next` path when supplied. There is no public administrator registration endpoint. Password recovery and live push notifications are not implemented. In-app notifications are stored and retrieved through the API.
 
 ## Independent deployments
 
 `client/`, `server/`, and `database/` each have their own `package.json`, lockfile, and environment configuration. Install dependencies and configure deployment from the directory being deployed. For example, deploy the API with `cd server && npm ci && npm run build`, and deploy the client with `cd client && npm ci && npm run build`.
+
+## Production deployment with Docker Compose
+
+The repository includes production Dockerfiles and a Compose stack for the web client, API, MySQL, and Prisma migrations. Use a host with Docker Engine and the Compose plugin installed. Put a reverse proxy or managed HTTPS load balancer in front of the client and API, and point the public DNS names at it.
+
+1. Copy `.env.example` to `.env` and set strong, unique `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, and `JWT_SECRET` values. For Compose's MySQL URL interpolation, use URL-safe alphanumeric passwords (for example, generate with `openssl rand -hex 32`). Set `WEB_ORIGIN` to the exact public web origin and `NEXT_PUBLIC_FIXLINK_API_URL` to the public API URL ending in `/api`. This client URL is baked into the image during build, so rebuild after changing it.
+2. Run `docker compose up --build -d`. Compose waits for MySQL, applies committed migrations, then starts the API and client. Check `docker compose ps` and `https://api.example.com/api/health` after configuring the proxy and replacing the example domains.
+3. Bootstrap the first administrator once the API is running: export `ADMIN_EMAIL`, `ADMIN_PASSWORD` (12+ characters), `ADMIN_FULL_NAME`, and `ADMIN_PHONE` in your shell, then run `docker compose exec -e ADMIN_EMAIL -e ADMIN_PASSWORD -e ADMIN_FULL_NAME -e ADMIN_PHONE api node dist/scripts/create-admin.js`. Remove the bootstrap credentials from the environment afterward. The command validates all four values and refuses to create another administrator if one already exists.
+
+The Compose stack stores MySQL data and local uploads in named volumes. Back up both volumes and test restores. Local uploads suit a single API instance; configure the three Cloudinary values for shared image storage before scaling API replicas. Keep MySQL private to the Compose network. Terminate HTTPS at the proxy, allow only the required public web/API traffic, and configure proxy timeouts and request body limits to accommodate the API's 5 MB image upload limit. Store production secrets in the host's secret manager rather than committing `.env`.
+
+For managed hosting, deploy the packages independently: provide the same production `DATABASE_URL` to the migration job and API, run `database`'s `npm ci && npm run migrate:deploy` once per release before switching traffic, run the server's `npm ci && npm run build` and `npm start`, and deploy the client with `NEXT_PUBLIC_FIXLINK_API_URL` set at build time. Persist `server/uploads` or use Cloudinary. Configure the provider's health check to use `/api/health`.
 
 ## Project brief
 
